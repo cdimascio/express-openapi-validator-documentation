@@ -43,5 +43,6 @@ OpenApiValidator.middleware({
   $refParser: {
     mode: 'bundle'
   },
+  ajvLocale: 'de' | (() => 'de' | undefined),
 });
 ```
