@@ -29,7 +29,7 @@
 
 - 📖 [documentation](https://cdimascio.github.io/express-openapi-validator-documentation/)
 
-**Route matching in v5.8.0**
+**Route matching in v5.7.2**
 
 The validator compiles each route pattern the first time it needs it and reuses it across requests. For example, `/v1/users/1` and `/v1/users/2` share the matcher for `/v1/users/{id}`. Each request still gets its own path parameters. No configuration changes are needed.
 
