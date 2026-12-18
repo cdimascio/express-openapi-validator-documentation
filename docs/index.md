@@ -29,6 +29,12 @@
 
 - 📖 [documentation](https://cdimascio.github.io/express-openapi-validator-documentation/)
 
+**Route matching in v5.8.0**
+
+The validator compiles each route pattern the first time it needs it and reuses it across requests. For example, `/v1/users/1` and `/v1/users/2` share the matcher for `/v1/users/{id}`. Each request still gets its own path parameters. No configuration changes are needed.
+
+In a [local benchmark](https://github.com/cdimascio/express-openapi-validator/pull/1290#issuecomment-7847263267) with 20 GET routes, the server used **36% less CPU time per request** than v5.7.1 (45.7 µs → 29.3 µs). The app validated requests and responses and served small JSON objects from memory. Results depend on your route mix and how much work your handlers do.
+
 **Noteworthy:**
 
 - [Express 5](https://expressjs.com/en/5x/api.html) support available in `>=v5.5.0`!
