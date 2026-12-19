@@ -60,6 +60,7 @@ nav:
       - usage-file-uploader.md
       - usage-ref-parser.md
       - usage-coerce-types.md
+      - usage-i18n.md
     
   - Guides:
     - Standard API Server: guide-standard.md
