@@ -103,3 +103,30 @@ app.use(OpenApiValidator.middleware({
 First, it's important to note that this behavior does not impact validation. The validator will validate against the type defined in your spec.
 
 In order to modify the `req.params`, express requires that a param handler be registered e.g. `app.param(...)` or `router.param(...)`. Since `app` is available to middleware functions, the validator registers an `app.param` handler to coerce and modify the values of `req.params` to their declared types. Unfortunately, express does not provide a means to determine the current router from a middleware function, hence the validator is unable to register the same param handler on an express router. Ultimately, this means if your handler function is defined on `app`, the values of `req.params` will be coerced to their declared types. If your handler function is declare on an `express.Router`, the values of `req.params` values will be of type `string` (You must coerce them e.g. `parseInt(req.params.id)`).
+
+---
+
+### **Q:** My parameter declares its `default` inside `allOf`. Which default is applied?
+
+Defaults in `allOf` are applied to query and header parameters. A `default` written on the parameter schema itself always wins:
+
+```yaml
+- name: status
+  in: query
+  schema:
+    allOf:
+      - $ref: '#/components/schemas/Status'
+      - default: available
+```
+
+When the parameter schema has no `default` of its own, the validator follows `allOf`, `$ref` and nested `allOf` to collect defaults. A schema that has its own `default` contributes that value, and the validator does not look inside it. The default is applied only when every value found is the same. When two members disagree, or a `$ref` cannot be resolved, no default is applied. Add an explicit `default` next to `allOf` to choose one:
+
+```yaml
+schema:
+  default: available
+  allOf:
+    - $ref: '#/components/schemas/StatusWithDefault' # default: pending
+    - default: sold
+```
+
+Defaults inside `oneOf`, `anyOf` and `not` are not applied. Request bodies and `deepObject` parameters work as before. An applied default is validated like a value sent by the client.
