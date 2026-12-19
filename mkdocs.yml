@@ -60,6 +60,7 @@ nav:
       - usage-file-uploader.md
       - usage-ref-parser.md
       - usage-coerce-types.md
+      - usage-multiple-of-precision.md
       - usage-i18n.md
     
   - Guides:
