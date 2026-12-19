@@ -44,5 +44,6 @@ OpenApiValidator.middleware({
     mode: 'bundle'
   },
   ajvLocale: 'de' | (() => 'de' | undefined),
+  multipleOfPrecision: 6,
 });
 ```
