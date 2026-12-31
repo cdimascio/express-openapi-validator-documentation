@@ -77,6 +77,39 @@ properties:
 
 ---
 
+### **Q:** Why does a `HEAD` request to my `GET` route return `405`?
+
+Express answers `HEAD` with your `app.get` handler, but OpenAPI treats `get` and `head` as separate operations. The validator follows the spec, so a path that only documents `get` rejects `HEAD`. To allow it, add a `head` operation next to `get`:
+
+```yaml
+paths:
+  /pets/{id}:
+    parameters: # shared by get and head
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          $ref: '#/components/responses/Pet'
+    head:
+      security: # not inherited from get
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          $ref: '#/components/responses/Pet'
+```
+
+- Put parameters on the path to share them. Parameters and `security` listed under `get` do not apply to `head`.
+- With `validateResponses: true`, give `head` the same response as `get`, as above. The validator checks the body your `app.get` handler creates, before it is dropped for `HEAD`. If `head` documents no `content`, the request fails with `response should NOT have a body`.
+- If you register your own `app.head` handler before `app.get` and it sends no body, leave `content` out of the `head` response.
+
+---
+
 ### **Q:** Can I use `express-openapi-validator` with `swagger-ui-express`?
 
 Yes. Be sure to `use` the `swagger-ui-express` serve middleware prior to installing `OpenApiValidator`. This will ensure that `swagger-ui-express` is able to fully prepare the spec before before OpenApiValidator attempts to use it. For example:
