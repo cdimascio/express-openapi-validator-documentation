@@ -108,7 +108,7 @@ In order to modify the `req.params`, express requires that a param handler be re
 
 ### **Q:** My parameter declares its `default` inside `allOf`. Which default is applied?
 
-Defaults in `allOf` are applied to optional query and header parameters. A `required` parameter gets no default from `allOf`, so a request that omits it is rejected. A `default` written on the parameter schema itself always wins over `allOf`:
+Defaults in `allOf` are applied to optional query and header parameters. A default inside `allOf` does not satisfy `required`. A `default` written on the parameter schema itself always wins over `allOf`:
 
 ```yaml
 - name: status
